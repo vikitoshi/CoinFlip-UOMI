@@ -1,0 +1,257 @@
+/* client/src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --bg-color: #0f0c29;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #e94560;
+    --secondary-color: #6a11cb;
+    --font-color: #ffffff;
+    --success-color: #28a745;
+    --heads-color: #ffc107;
+    --tails-color: #c0c0c0;
+    --glow-color: rgba(233, 69, 96, 0.5);
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, var(--bg-color), var(--secondary-color), #24243e);
+    color: var(--font-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+}
+
+.App {
+    text-align: center;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* --- Glassmorphism Card Style --- */
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.App-header {
+    background: none;
+    border: none;
+    padding: 0;
+    width: 100%;
+    max-width: 500px;
+}
+
+.App-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--font-color);
+    text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color);
+}
+
+.account-info, .house-balance {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9em;
+    margin-top: 1rem;
+    border: 1px solid var(--border-color);
+}
+.balance {
+    font-weight: 600;
+    color: var(--heads-color);
+}
+
+.status-message {
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 24px;
+    margin-bottom: 1rem;
+    word-break: break-all;
+}
+.status-message a {
+    color: var(--heads-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+.status-message a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--font-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--glow-color);
+}
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.choice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-heads { background-color: var(--heads-color); color: #333; }
+.btn-tails { background-color: var(--tails-color); color: #333; }
+.btn-heads:hover:not(:disabled) { box-shadow: 0 0 15px var(--heads-color); }
+.btn-tails:hover:not(:disabled) { box-shadow: 0 0 15px var(--tails-color); }
+
+
+/* --- Coin Animation --- */
+.coin-container {
+    perspective: 1000px;
+    margin: 2rem 0; /* Atur margin atas/bawah, hapus auto kiri/kanan */
+    display: flex;
+    justify-content: center;
+}
+.coin {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(0.3, 0.9, 0.3, 0.9);
+}
+.coin.flipping {
+    transform: rotateY(2700deg);
+}
+.side {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    font-weight: bold;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+}
+.heads { background-color: var(--heads-color); color: #fff; transform: translateZ(2px); }
+.tails { background-color: var(--tails-color); color: #333; transform: rotateY(180deg) translateZ(2px); }
+
+/* --- Other Features --- */
+.history-panel {
+    margin-top: 2rem;
+}
+.history-list {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9em;
+}
+.history-item.win { color: var(--success-color); }
+.history-item.loss { color: var(--primary-color); }
+
+/* --- Footer Styles --- */
+.app-footer {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+}
+
+.made-by {
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.footer-links a {
+    color: var(--heads-color);
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--font-color);
+    text-decoration: underline;
+}
+
+.footer-links span {
+    color: var(--border-color);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+    .App { padding: 1rem; }
+    .App-header h1 { font-size: 2rem; }
+    .glass-card { padding: 1.5rem; }
+}
+
+/* Style untuk Tombol Faucet Kuning */
+.btn-faucet {
+    background-color: var(--heads-color);
+    color: #333;
+    font-weight: bold;
+}
+
+.btn-faucet:hover:not(:disabled) {
+    box-shadow: 0 0 15px var(--heads-color);
+    transform: translateY(-2px);
+}
